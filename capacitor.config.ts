@@ -1,7 +1,7 @@
 import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
-  appId: 'com.expiredtracker.app',
+  appId: 'com.rakharafid.expiredtracker',
   appName: 'Expired Tracker',
   webDir: 'www'
 };
