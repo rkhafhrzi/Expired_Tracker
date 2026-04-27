@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- 1. Splash Screen Background (Dark Blue) -->
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/splashBackground" />
+        </shape>
+    </item>
+
+
+
+    <!-- 3. Logo Foreground (Ikon jam transparan yang baru diupload user) -->
+    <!-- Menggunakan langsung android:drawable agar scaling width/height bekerja, disetel ke 130dp agar memiliki border biru dari squircle 160dp -->
+    <item
+        android:drawable="@drawable/transparent_clock_logo"
+        android:gravity="center"
+        android:width="130dp"
+        android:height="130dp" />
+</layer-list>

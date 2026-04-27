@@ -1,20 +1,138 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>
-      Blank
-    </ion-title>
+<ion-header class="home-header">
+  <ion-toolbar class="header-toolbar">
+    <!-- Greeting area -->
+    <div class="header-content">
+      <div class="header-left">
+        <div class="header-icon-wrap">
+          <img src="assets/logo.png" alt="Logo" class="header-logo-img" />
+        </div>
+        <div>
+          <h1 class="header-title">Expired Tracker</h1>
+        </div>
+      </div>
+    </div>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content class="home-content">
 
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
+  <!-- ===== Hero Banner ===== -->
+  <div class="hero-banner">
+    <div class="hero-bg"></div>
+    <div class="hero-text">
+      <p class="hero-sub">Total Produk Terdaftar</p>
+      <h2 class="hero-count">{{ products.length }}</h2>
+      <p class="hero-desc">Pantau tanggal kadaluarsa dengan mudah</p>
+    </div>
+    <div class="hero-emoji">🛒</div>
   </div>
+
+  <!-- ===== Stats Cards ===== -->
+  <div class="stats-grid">
+    <div class="stat-card safe" (click)="applyFilter('safe')">
+      <div class="stat-icon">✅</div>
+      <div class="stat-num">{{ getCountByStatus('safe') }}</div>
+      <div class="stat-label">Aman</div>
+    </div>
+    <div class="stat-card warning" (click)="applyFilter('warning')">
+      <div class="stat-icon">⚠️</div>
+      <div class="stat-num">{{ getCountByStatus('warning') }}</div>
+      <div class="stat-label">Mendekati</div>
+    </div>
+    <div class="stat-card expired" (click)="applyFilter('expired')">
+      <div class="stat-icon">🚨</div>
+      <div class="stat-num">{{ getCountByStatus('expired') }}</div>
+      <div class="stat-label">Expired</div>
+    </div>
+  </div>
+
+  <!-- ===== Section Header + Filter ===== -->
+  <div class="section-header">
+    <h3 class="section-title">Daftar Produk</h3>
+  </div>
+
+  <!-- ===== Filter Tabs ===== -->
+  <div class="filter-tabs">
+    <button class="filter-tab" [class.active-all]="activeFilter === 'all'" (click)="applyFilter('all')">
+      Semua <span class="tab-count">{{ products.length }}</span>
+    </button>
+    <button class="filter-tab" [class.active-safe]="activeFilter === 'safe'" (click)="applyFilter('safe')">
+      Aman <span class="tab-count">{{ getCountByStatus('safe') }}</span>
+    </button>
+    <button class="filter-tab" [class.active-warning]="activeFilter === 'warning'" (click)="applyFilter('warning')">
+      Mendekati <span class="tab-count">{{ getCountByStatus('warning') }}</span>
+    </button>
+    <button class="filter-tab" [class.active-expired]="activeFilter === 'expired'" (click)="applyFilter('expired')">
+      Expired <span class="tab-count">{{ getCountByStatus('expired') }}</span>
+    </button>
+  </div>
+
+  <!-- ===== Empty State ===== -->
+  <div *ngIf="filteredProducts.length === 0" class="empty-state">
+    <div class="empty-icon-wrap">
+      <ion-icon name="cube-outline"></ion-icon>
+    </div>
+    <h3>Belum ada produk</h3>
+    <p>Mulai tambahkan produk Anda dan<br/>pantau tanggal kadaluarsanya!</p>
+    <button class="empty-add-btn" (click)="goToAdd()">
+      <ion-icon name="add-circle-outline"></ion-icon>
+      Tambah Produk
+    </button>
+  </div>
+
+  <!-- ===== Daftar Produk ===== -->
+  <div class="product-list" *ngIf="filteredProducts.length > 0">
+    <ion-item-sliding *ngFor="let item of filteredProducts">
+
+      <ion-item class="product-item" [routerLink]="['/detail', item.id]" detail="false">
+        <!-- Status stripe -->
+        <div class="status-stripe" [ngClass]="'stripe-' + getStatusKey(item.expiredDate)"></div>
+
+        <div slot="start" class="category-icon" [ngClass]="'icon-' + getStatusKey(item.expiredDate)">
+          {{ item.icon || '📦' }}
+        </div>
+
+        <ion-label>
+          <h2 class="product-name">{{ item.name }}</h2>
+          <p class="product-category">{{ item.category }}</p>
+          <p class="product-date">
+            <ion-icon name="calendar-outline"></ion-icon>
+            Exp: {{ item.expiredDate }}
+          </p>
+        </ion-label>
+
+        <div slot="end" class="item-right">
+          <div class="status-pill" [ngClass]="'pill-' + getStatusKey(item.expiredDate)">
+            {{ getStatusLabel(item.expiredDate) }}
+          </div>
+          <div class="days-badge" [ngClass]="'days-' + getStatusKey(item.expiredDate)">
+            {{ getDaysText(item.expiredDate) }}
+          </div>
+        </div>
+      </ion-item>
+
+      <!-- Swipe kiri → Edit -->
+      <ion-item-options side="start">
+        <ion-item-option color="primary" (click)="goToEdit(item.id, $event)">
+          <ion-icon slot="icon-only" name="create-outline"></ion-icon>
+        </ion-item-option>
+      </ion-item-options>
+
+      <!-- Swipe kanan → Hapus -->
+      <ion-item-options side="end">
+        <ion-item-option color="danger" (click)="confirmDelete(item, $event)">
+          <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+        </ion-item-option>
+      </ion-item-options>
+
+    </ion-item-sliding>
+  </div>
+
+  <!-- ===== FAB Tambah ===== -->
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button class="fab-add" (click)="goToAdd()">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+
 </ion-content>

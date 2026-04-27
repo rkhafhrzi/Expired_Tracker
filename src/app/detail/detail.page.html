@@ -1,0 +1,79 @@
+<ion-header class="detail-header">
+  <ion-toolbar class="detail-toolbar">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home" text="" icon="arrow-back-outline" class="back-btn"></ion-back-button>
+    </ion-buttons>
+    <ion-title class="detail-title">Detail Produk</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="goToEdit()" class="action-btn" title="Edit">
+        <ion-icon slot="icon-only" name="create-outline"></ion-icon>
+      </ion-button>
+      <ion-button (click)="confirmDelete()" class="action-btn delete-btn" title="Hapus">
+        <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="detail-content" *ngIf="product">
+
+  <!-- ===== Hero Section ===== -->
+  <div class="detail-hero" [ngClass]="'hero-' + statusKey">
+    <div class="hero-bg-overlay"></div>
+    <div class="hero-content">
+      <div class="product-icon-wrap" [ngClass]="'icon-' + statusKey">
+        <span class="product-emoji">{{ product.icon || '📦' }}</span>
+      </div>
+      <h1 class="product-name">{{ product.name }}</h1>
+      <div class="product-category">
+        <ion-icon name="grid-outline"></ion-icon>
+        {{ product.category }}
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Info Cards ===== -->
+  <div class="info-section">
+    
+    <!-- Status Card -->
+    <div class="info-card status-card">
+      <div class="card-header">
+        <ion-icon name="pulse-outline"></ion-icon>
+        <span>Status Kadaluarsa</span>
+      </div>
+      <div class="status-details">
+        <div class="status-indicator" [ngClass]="'indicator-' + statusKey">
+          <div class="status-dot"></div>
+          <span class="status-label">{{ statusLabel }}</span>
+        </div>
+        <div class="status-message" [ngClass]="'message-' + statusKey">
+          {{ daysText }}
+        </div>
+      </div>
+    </div>
+
+    <!-- Date Card -->
+    <div class="info-card date-card">
+      <div class="card-header">
+        <ion-icon name="calendar-outline"></ion-icon>
+        <span>Tanggal Expired</span>
+      </div>
+      <div class="date-value">
+        {{ product.expiredDate | date:'fullDate' }}
+      </div>
+    </div>
+
+    <!-- Notes Card (if available) -->
+    <div class="info-card notes-card" *ngIf="product.notes">
+      <div class="card-header">
+        <ion-icon name="document-text-outline"></ion-icon>
+        <span>Catatan</span>
+      </div>
+      <div class="notes-content">
+        {{ product.notes }}
+      </div>
+    </div>
+    
+  </div>
+
+</ion-content>

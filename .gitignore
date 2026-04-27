@@ -68,3 +68,9 @@ testem.log
 # System files
 .DS_Store
 Thumbs.db
+
+# Android Keystore
+android/app/*.keystore
+android/app/keystore.properties
+android/*.keystore
+android/keystore.properties

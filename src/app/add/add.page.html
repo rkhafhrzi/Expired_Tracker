@@ -1,0 +1,127 @@
+<ion-header class="add-header">
+  <ion-toolbar class="add-toolbar">
+    <div class="toolbar-content">
+      <button class="back-btn" (click)="cancel()">
+        <ion-icon name="arrow-back-outline"></ion-icon>
+      </button>
+      <div class="toolbar-title-wrap">
+        <div class="toolbar-icon">{{ isEdit ? '✏️' : '➕' }}</div>
+        <h1 class="toolbar-title">{{ isEdit ? 'Edit Produk' : 'Tambah Produk' }}</h1>
+      </div>
+      <div style="width:40px"></div>
+    </div>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="add-content">
+
+  <!-- ===== Form Card ===== -->
+  <div class="form-wrapper">
+
+    <!-- Nama Produk -->
+    <div class="field-card">
+      <div class="field-header">
+        <div class="field-icon-wrap name-icon">
+          <ion-icon name="pricetag-outline"></ion-icon>
+        </div>
+        <label class="field-label">Nama Produk <span class="required">*</span></label>
+      </div>
+      <input
+        id="input-name"
+        type="text"
+        class="field-input"
+        [(ngModel)]="product.name"
+        placeholder="Contoh: Susu UHT, Paracetamol..."
+      />
+    </div>
+
+    <!-- Kategori -->
+    <div class="field-card">
+      <div class="field-header">
+        <div class="field-icon-wrap cat-icon">
+          <ion-icon name="grid-outline"></ion-icon>
+        </div>
+        <label class="field-label">Kategori</label>
+      </div>
+      <!-- Pill selector -->
+      <div class="category-pills">
+        <button
+          *ngFor="let cat of categories"
+          class="cat-pill"
+          [class.cat-pill-active]="product.category === cat.label"
+          (click)="selectCategory(cat)"
+        >
+          <span class="cat-emoji">{{ cat.icon }}</span>
+          <span class="cat-name">{{ cat.label }}</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Tanggal Expired -->
+    <div class="field-card">
+      <div class="field-header">
+        <div class="field-icon-wrap date-icon">
+          <ion-icon name="calendar-outline"></ion-icon>
+        </div>
+        <label class="field-label">Tanggal Expired <span class="required">*</span></label>
+      </div>
+      <input
+        id="input-date"
+        type="date"
+        class="field-input date-input"
+        [(ngModel)]="product.expiredDate"
+        [min]="minDate"
+      />
+    </div>
+
+    <!-- Catatan -->
+    <div class="field-card">
+      <div class="field-header">
+        <div class="field-icon-wrap note-icon">
+          <ion-icon name="document-text-outline"></ion-icon>
+        </div>
+        <label class="field-label">Catatan <span class="optional">(opsional)</span></label>
+      </div>
+      <textarea
+        id="input-notes"
+        class="field-input field-textarea"
+        [(ngModel)]="product.notes"
+        placeholder="Contoh: Simpan di tempat sejuk dan kering..."
+        rows="3"
+      ></textarea>
+    </div>
+
+    <!-- ===== Preview Card ===== -->
+    <div class="preview-card" *ngIf="product.name || product.expiredDate">
+      <div class="preview-label">
+        <ion-icon name="eye-outline"></ion-icon>
+        Preview Produk
+      </div>
+      <div class="preview-body">
+        <div class="preview-emoji">{{ product.icon }}</div>
+        <div class="preview-info">
+          <div class="preview-name">{{ product.name || '—' }}</div>
+          <div class="preview-cat">{{ product.category }}</div>
+          <div class="preview-date" *ngIf="product.expiredDate">
+            <ion-icon name="calendar-outline"></ion-icon>
+            Exp: {{ product.expiredDate }}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== Tombol Aksi ===== -->
+    <div class="btn-row">
+      <button class="btn-cancel" (click)="cancel()">
+        <ion-icon name="close-outline"></ion-icon>
+        Batal
+      </button>
+      <button class="btn-save" (click)="save()">
+        <ion-icon name="checkmark-circle-outline"></ion-icon>
+        {{ isEdit ? 'Simpan' : 'Tambah' }}
+      </button>
+    </div>
+
+  </div>
+
+</ion-content>

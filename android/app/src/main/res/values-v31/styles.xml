@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Untuk Android 12+, gunakan Native Splash Screen API secara normal -->
+    <style name="AppTheme.NoActionBarLaunch" parent="Theme.SplashScreen">
+        <!-- Background harus berupa warna di Android 12+ -->
+        <item name="windowSplashScreenBackground">@color/splashBackground</item>
+        
+        <!-- Icon adaptif akan di-handle secara otomatis oleh sistem Android 12+ -->
+        <item name="windowSplashScreenAnimatedIcon">@drawable/transparent_clock_logo</item>
+        
+        <item name="postSplashScreenTheme">@style/AppTheme.NoActionBar</item>
+    </style>
+</resources>
