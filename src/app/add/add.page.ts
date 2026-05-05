@@ -85,6 +85,14 @@ export class AddPage implements OnInit {
       return;
     }
 
+    const allProducts = this.productService.getAll();
+    const isDuplicate = allProducts.some(p => p.name.trim().toLowerCase() === this.product.name.trim().toLowerCase() && p.id !== this.editId);
+
+    if (isDuplicate) {
+      await this.showToast('Nama produk sudah ada!', 'danger');
+      return;
+    }
+
     if (this.isEdit && this.editId !== null) {
       this.productService.update(this.editId, this.product);
       await this.showToast('Produk berhasil diperbarui');

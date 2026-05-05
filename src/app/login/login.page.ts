@@ -11,7 +11,10 @@ export class LoginPage {
   constructor(private router: Router) {}
 
   ionViewWillEnter(): void {
-    // No longer checking auth
+    const session = localStorage.getItem('et_session');
+    if (session) {
+      this.router.navigate(['/home'], { replaceUrl: true });
+    }
   }
 
   continue(): void {
