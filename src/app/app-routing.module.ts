@@ -27,6 +27,16 @@ const routes: Routes = [
     loadChildren: () =>
       import('./detail/detail.module').then((m) => m.DetailPageModule),
   },
+  {
+    path: 'privacy-policy',
+    loadChildren: () =>
+      import('./privacy-policy/privacy-policy.module').then((m) => m.PrivacyPolicyPageModule),
+  },
+  {
+    path: 'terms-of-service',
+    loadChildren: () =>
+      import('./terms-of-service/terms-of-service.module').then((m) => m.TermsOfServicePageModule),
+  },
 ];
 
 @NgModule({

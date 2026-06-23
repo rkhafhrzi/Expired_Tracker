@@ -1,0 +1,178 @@
+<ion-header class="policy-header">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button (click)="goBack()" class="back-btn">
+        <ion-icon name="arrow-back-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>Terms of Service</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="policy-content">
+  <div class="policy-wrapper">
+
+    <!-- Header Section -->
+    <div class="policy-hero">
+      <div class="hero-icon">📜</div>
+      <h1 class="hero-title">Terms of Service</h1>
+      <p class="hero-date">Terakhir diperbarui: {{ lastUpdated }}</p>
+    </div>
+
+    <!-- Content Sections -->
+    <div class="policy-body">
+
+      <section class="policy-section">
+        <div class="section-header">
+          <span class="section-icon">📋</span>
+          <h2>Penerimaan Ketentuan</h2>
+        </div>
+        <p>
+          Dengan mengunduh, menginstal, atau menggunakan aplikasi <strong>Expired Tracker</strong>, 
+          Anda menyetujui untuk terikat oleh Ketentuan Layanan ini. Jika Anda tidak menyetujui 
+          ketentuan ini, mohon untuk tidak menggunakan aplikasi ini.
+        </p>
+      </section>
+
+      <section class="policy-section">
+        <div class="section-header">
+          <span class="section-icon">📱</span>
+          <h2>Deskripsi Layanan</h2>
+        </div>
+        <p>
+          Expired Tracker adalah aplikasi pelacak tanggal kedaluwarsa produk yang membantu Anda:
+        </p>
+        <ul class="styled-list">
+          <li>Mencatat dan mengelola produk beserta tanggal kedaluwarsanya</li>
+          <li>Menerima notifikasi pengingat sebelum produk kedaluwarsa</li>
+          <li>Mengkategorikan produk berdasarkan jenis (Makanan & Minuman, Obat & Suplemen, Kosmetik & Perawatan, Produk Rumah Tangga, dan Lainnya)</li>
+          <li>Memantau status produk (Aman, Mendekati Expired, Expired)</li>
+        </ul>
+      </section>
+
+      <section class="policy-section">
+        <div class="section-header">
+          <span class="section-icon">✅</span>
+          <h2>Penggunaan yang Diizinkan</h2>
+        </div>
+        <p>Anda setuju untuk menggunakan Expired Tracker hanya untuk:</p>
+        <div class="info-card">
+          <ul>
+            <li>Penggunaan pribadi dan non-komersial</li>
+            <li>Melacak tanggal kedaluwarsa produk milik Anda</li>
+            <li>Menerima pengingat yang dijadwalkan oleh aplikasi</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="policy-section">
+        <div class="section-header">
+          <span class="section-icon">🚫</span>
+          <h2>Pembatasan Penggunaan</h2>
+        </div>
+        <p>Anda <strong>tidak diperkenankan</strong> untuk:</p>
+        <ul class="styled-list">
+          <li>Merekayasa balik, mendekompilasi, atau membongkar aplikasi</li>
+          <li>Memodifikasi atau membuat karya turunan dari aplikasi</li>
+          <li>Mendistribusikan, melisensikan, atau menjual aplikasi</li>
+          <li>Menggunakan aplikasi untuk tujuan ilegal</li>
+          <li>Menghapus pemberitahuan hak cipta atau merek dagang</li>
+        </ul>
+      </section>
+
+      <section class="policy-section">
+        <div class="section-header">
+          <span class="section-icon">💾</span>
+          <h2>Data dan Penyimpanan</h2>
+        </div>
+        <p>
+          Seluruh data disimpan secara <strong>lokal di perangkat Anda</strong>. Kami tidak bertanggung jawab atas 
+          kehilangan data akibat:
+        </p>
+        <ul class="styled-list">
+          <li>Penghapusan data aplikasi oleh pengguna</li>
+          <li>Penguninstalan aplikasi</li>
+          <li>Reset pabrik perangkat</li>
+          <li>Kerusakan perangkat</li>
+          <li>Pembaruan sistem operasi</li>
+        </ul>
+        <div class="info-card highlight">
+          <h4>💡 Tips</h4>
+          <p style="margin: 0; font-size: 13px; color: rgba(255, 255, 255, 0.65);">
+            Pastikan untuk memeriksa produk Anda secara berkala. Aplikasi ini adalah alat bantu pengingat 
+            dan bukan pengganti pemeriksaan manual produk Anda.
+          </p>
+        </div>
+      </section>
+
+      <section class="policy-section">
+        <div class="section-header">
+          <span class="section-icon">⚠️</span>
+          <h2>Batasan Tanggung Jawab</h2>
+        </div>
+        <p>
+          Expired Tracker disediakan <strong>"sebagaimana adanya"</strong> tanpa jaminan dalam bentuk apapun. Kami tidak bertanggung jawab atas:
+        </p>
+        <ul class="styled-list">
+          <li>Kerugian yang timbul dari penggunaan atau ketidakmampuan menggunakan aplikasi</li>
+          <li>Ketidakakuratan informasi tanggal kedaluwarsa yang dimasukkan pengguna</li>
+          <li>Kegagalan notifikasi yang disebabkan oleh pengaturan perangkat atau sistem operasi</li>
+          <li>Kerusakan pada perangkat Anda terkait penggunaan aplikasi</li>
+          <li>Konsumsi produk yang sudah kedaluwarsa meskipun sudah menggunakan aplikasi ini</li>
+        </ul>
+      </section>
+
+      <section class="policy-section">
+        <div class="section-header">
+          <span class="section-icon">©️</span>
+          <h2>Hak Kekayaan Intelektual</h2>
+        </div>
+        <p>
+          Seluruh hak kekayaan intelektual terkait aplikasi Expired Tracker, termasuk namun tidak 
+          terbatas pada desain, kode sumber, logo, dan konten, adalah milik tim pengembang 
+          <strong>Expired Tracker</strong> dan dilindungi oleh hukum hak cipta yang berlaku.
+        </p>
+      </section>
+
+      <section class="policy-section">
+        <div class="section-header">
+          <span class="section-icon">🔄</span>
+          <h2>Perubahan Ketentuan</h2>
+        </div>
+        <p>
+          Kami berhak untuk memodifikasi Ketentuan Layanan ini kapan saja. Perubahan akan berlaku 
+          segera setelah diposting di aplikasi. Penggunaan aplikasi yang berkelanjutan setelah 
+          perubahan dianggap sebagai penerimaan Anda terhadap ketentuan yang dimodifikasi.
+        </p>
+      </section>
+
+      <section class="policy-section">
+        <div class="section-header">
+          <span class="section-icon">⚖️</span>
+          <h2>Hukum yang Berlaku</h2>
+        </div>
+        <p>
+          Ketentuan Layanan ini diatur oleh dan ditafsirkan sesuai dengan hukum yang berlaku 
+          di <strong>Republik Indonesia</strong>. Setiap perselisihan yang timbul terkait ketentuan ini 
+          akan diselesaikan melalui musyawarah mufakat terlebih dahulu.
+        </p>
+      </section>
+
+      <section class="policy-section">
+        <div class="section-header">
+          <span class="section-icon">📬</span>
+          <h2>Hubungi Kami</h2>
+        </div>
+        <p>
+          Jika Anda memiliki pertanyaan tentang Ketentuan Layanan ini, silakan hubungi kami melalui:
+        </p>
+        <div class="contact-card">
+          <p><strong>Email:</strong> expiredtracker.app@gmail.com</p>
+          <p><strong>Aplikasi:</strong> Expired Tracker</p>
+        </div>
+      </section>
+
+    </div>
+
+  </div>
+</ion-content>

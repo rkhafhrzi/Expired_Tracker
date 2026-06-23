@@ -1,0 +1,175 @@
+<ion-header class="policy-header">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button (click)="goBack()" class="back-btn">
+        <ion-icon name="arrow-back-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>Privacy Policy</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="policy-content">
+  <div class="policy-wrapper">
+
+    <!-- Header Section -->
+    <div class="policy-hero">
+      <div class="hero-icon">🔒</div>
+      <h1 class="hero-title">Privacy Policy</h1>
+      <p class="hero-date">Terakhir diperbarui: {{ lastUpdated }}</p>
+    </div>
+
+    <!-- Content Sections -->
+    <div class="policy-body">
+
+      <section class="policy-section">
+        <div class="section-header">
+          <span class="section-icon">📋</span>
+          <h2>Pendahuluan</h2>
+        </div>
+        <p>
+          Selamat datang di <strong>Expired Tracker</strong>. Kami menghargai privasi Anda dan berkomitmen untuk melindungi data pribadi Anda. 
+          Kebijakan Privasi ini menjelaskan bagaimana kami mengumpulkan, menggunakan, dan melindungi informasi Anda saat menggunakan aplikasi kami.
+        </p>
+      </section>
+
+      <section class="policy-section">
+        <div class="section-header">
+          <span class="section-icon">📦</span>
+          <h2>Data yang Kami Kumpulkan</h2>
+        </div>
+        <p>
+          Expired Tracker dirancang dengan prinsip <strong>privasi-pertama</strong>. Kami mengumpulkan data minimal yang diperlukan:
+        </p>
+        <div class="info-card">
+          <h4>📱 Data yang Disimpan Secara Lokal</h4>
+          <ul>
+            <li>Nama produk yang Anda tambahkan</li>
+            <li>Tanggal kedaluwarsa produk</li>
+            <li>Kategori produk (Makanan & Minuman, Obat & Suplemen, Kosmetik & Perawatan, Produk Rumah Tangga, Lainnya)</li>
+            <li>Catatan tambahan yang Anda masukkan</li>
+            <li>Preferensi sesi pengguna</li>
+          </ul>
+        </div>
+        <div class="info-card highlight">
+          <h4>🚫 Data yang TIDAK Kami Kumpulkan</h4>
+          <ul>
+            <li>Informasi pribadi (nama, email, nomor telepon)</li>
+            <li>Data lokasi</li>
+            <li>Foto atau media dari perangkat Anda</li>
+            <li>Data dari aplikasi lain di perangkat Anda</li>
+            <li>Informasi keuangan atau pembayaran</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="policy-section">
+        <div class="section-header">
+          <span class="section-icon">💾</span>
+          <h2>Penyimpanan Data</h2>
+        </div>
+        <p>
+          Seluruh data produk Anda disimpan <strong>secara lokal</strong> di perangkat Anda menggunakan Local Storage browser. 
+          Ini berarti:
+        </p>
+        <ul class="styled-list">
+          <li>Data <strong>tidak dikirim</strong> ke server manapun</li>
+          <li>Data <strong>tidak disinkronkan</strong> antar perangkat</li>
+          <li>Data <strong>tidak dapat diakses</strong> oleh pihak ketiga</li>
+          <li>Data akan <strong>terhapus</strong> jika Anda menghapus data aplikasi atau menguninstal aplikasi</li>
+        </ul>
+      </section>
+
+      <section class="policy-section">
+        <div class="section-header">
+          <span class="section-icon">🔔</span>
+          <h2>Notifikasi</h2>
+        </div>
+        <p>
+          Expired Tracker menggunakan <strong>notifikasi lokal</strong> untuk mengingatkan Anda tentang produk yang akan kedaluwarsa. 
+          Fitur ini:
+        </p>
+        <ul class="styled-list">
+          <li>Memerlukan izin notifikasi dari Anda</li>
+          <li>Dijadwalkan secara lokal di perangkat Anda</li>
+          <li>Mengirim pengingat pada H-7, H-3, dan hari kedaluwarsa</li>
+          <li>Menyediakan pengingat harian untuk produk yang mendekati kedaluwarsa</li>
+          <li>Dapat dinonaktifkan melalui pengaturan perangkat Anda</li>
+        </ul>
+      </section>
+
+      <section class="policy-section">
+        <div class="section-header">
+          <span class="section-icon">🔐</span>
+          <h2>Izin Aplikasi</h2>
+        </div>
+        <p>Expired Tracker memerlukan izin minimal:</p>
+        <div class="permission-grid">
+          <div class="permission-item">
+            <span class="perm-icon">🔔</span>
+            <div class="perm-info">
+              <strong>Notifikasi</strong>
+              <span>Untuk mengirim pengingat kedaluwarsa</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="policy-section">
+        <div class="section-header">
+          <span class="section-icon">🌐</span>
+          <h2>Layanan Pihak Ketiga</h2>
+        </div>
+        <p>
+          Expired Tracker <strong>tidak menggunakan</strong> layanan pihak ketiga seperti:
+        </p>
+        <ul class="styled-list">
+          <li>Google Analytics atau layanan analitik lainnya</li>
+          <li>Jaringan iklan</li>
+          <li>Layanan pelacakan pengguna</li>
+          <li>Platform cloud untuk penyimpanan data</li>
+        </ul>
+      </section>
+
+      <section class="policy-section">
+        <div class="section-header">
+          <span class="section-icon">👶</span>
+          <h2>Privasi Anak-anak</h2>
+        </div>
+        <p>
+          Expired Tracker tidak ditujukan untuk anak-anak di bawah 13 tahun dan kami tidak secara 
+          sadar mengumpulkan data pribadi dari anak-anak. Karena aplikasi ini tidak mengumpulkan 
+          data pribadi apapun, aplikasi ini aman digunakan oleh semua usia.
+        </p>
+      </section>
+
+      <section class="policy-section">
+        <div class="section-header">
+          <span class="section-icon">✏️</span>
+          <h2>Perubahan Kebijakan</h2>
+        </div>
+        <p>
+          Kami dapat memperbarui Kebijakan Privasi ini dari waktu ke waktu. Perubahan akan 
+          diberitahukan melalui pembaruan di aplikasi. Kami menyarankan Anda untuk meninjau 
+          halaman ini secara berkala.
+        </p>
+      </section>
+
+      <section class="policy-section">
+        <div class="section-header">
+          <span class="section-icon">📬</span>
+          <h2>Hubungi Kami</h2>
+        </div>
+        <p>
+          Jika Anda memiliki pertanyaan tentang Kebijakan Privasi ini, silakan hubungi kami melalui:
+        </p>
+        <div class="contact-card">
+          <p><strong>Email:</strong> expiredtracker.app@gmail.com</p>
+          <p><strong>Aplikasi:</strong> Expired Tracker</p>
+        </div>
+      </section>
+
+    </div>
+
+  </div>
+</ion-content>
